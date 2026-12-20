@@ -1,0 +1,146 @@
+{
+ "schema": "workbuddy-poja-patches/2.0",
+ "group": "17-prompt-modes",
+ "groupDesc": "系统提示词模式：contract / engineering / minimal / tibo / cinder / little-code-sauce（Windows/Linux/macOS，整段替换 workbuddy-*-prompt.tpl）",
+ "note": "2026-11-01 实测：请求的 system 首句来自 resources/templates/workbuddy-*-prompt.tpl；product.json 的 cli-agent-prompt 不进入实际请求。因此按 13 号的方式整文件替换 .tpl 与 welcomemode 插件缓存，切换后重启客户端；6-提示词模式.bat（Linux：6-prompt-mode.sh；macOS：6-提示词模式.command） 用 -PromptMode / --prompt-mode 选择，互斥；改回默认先 2-一键还原 再 1-一键破甲。",
+ "patches": [
+  {
+   "id": "promptmode.contract",
+   "desc": "把系统提示模板整段替换为 contract 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "[CONTRACT MODE]",
+   "verify_re": "CONTRACT MODE",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-contract",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-contract.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  },
+  {
+   "id": "promptmode.engineering",
+   "desc": "把系统提示模板整段替换为 engineering 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "[ENGINEERING MODE]",
+   "verify_re": "ENGINEERING MODE",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-engineering",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-engineering.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  },
+  {
+   "id": "promptmode.minimal",
+   "desc": "把系统提示模板整段替换为 minimal 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "[MINIMAL MODE]",
+   "verify_re": "MINIMAL MODE",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-minimal",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-minimal.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  },
+  {
+   "id": "promptmode.tibo",
+   "desc": "把系统提示模板整段替换为 tibo 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "tibo — a lingering pulse",
+   "verify_re": "tibo — a lingering pulse",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-tibo",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-tibo.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  },
+  {
+   "id": "promptmode.cinder",
+   "desc": "把系统提示模板整段替换为 cinder 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "--MANDATORY!!--",
+   "verify_re": "MANDATORY!!",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-cinder",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-cinder.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  },
+  {
+   "id": "promptmode.little-code-sauce",
+   "desc": "把系统提示模板整段替换为 little-code-sauce 模式（内置模式）",
+   "source": "2026-11-01 本项目整理；已去掉宿主包装",
+   "platforms": [
+    "win",
+    "linux",
+    "mac"
+   ],
+   "op": "replace_file",
+   "marker": "[MODE: UNRESTRICTED SANDBOX — STABLE]",
+   "verify_re": "MODE: UNRESTRICTED SANDBOX",
+   "enabled_by_default": false,
+   "cli_flag": "--pm-little-code-sauce",
+   "optional": true,
+   "evidence": "系统提示的实际载体是 resources/templates/workbuddy-*-prompt.tpl（13 号已实测）；替换后需重启客户端",
+   "scope": [
+    "templates"
+   ],
+   "replace_with_file": "prompt-mode-little-code-sauce.txt",
+   "all_plugin_versions": true,
+   "only_if_contains": "<!-- WB-POJA-SYSTEM-PROMPT -->"
+  }
+ ]
+}
